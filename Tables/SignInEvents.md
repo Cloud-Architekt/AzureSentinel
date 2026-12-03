@@ -44,7 +44,9 @@
 | | ✅ Status | ❌ N/A |
 | **Sign-in identifiers** | | |
 | | ✅ CorrelationId | ✅ CorrelationId |
+| | ✅ ClientSessionId | ❌ N/A |
 | | ✅ Id; OriginalRequestId | ✅ RequestId |
+| | ✅ RootActorID | ❌ N/A |
 | | ✅ SessionId | ✅ SessionId |
 | | ✅ SignInIdentifier | ❌ N/A |
 | | ✅ SignInIdentifierType | ❌ N/A |
@@ -77,7 +79,7 @@
 | | ✅ AppliedConditionalAccessPolicies | ❌ N/A |
 | | ✅ ConditionalAccessAudiences | ❌ N/A |
 | | ✅ ConditionalAccessPolicies | ✅ ConditionalAccessPolicies |
-| | ❌ N/A | ⚠️ ConditionalAccessPoliciesV2 |
+| | ⚠️ ConditionalAccessPoliciesV2 (AADNonInteractiveUserSignInLogs only) | ⚠️ ConditionalAccessPoliciesV2 |
 | | ✅ ConditionalAccessStatus | ✅ ConditionalAccessStatus |
 | **Device** | | |
 | | ✅ DeviceDetail | ✅ Browser |
@@ -131,6 +133,10 @@
 | **Telemetry** | | |
 | | ✅ DurationMs | ❌ N/A |
 | | ✅ ProcessingTimeInMilliseconds; ProcessingTimeInMs | ❌ N/A |
+| | | |
+| **Diagnostic source differences** | | |
+| | `SigninLogs` only: AppliedConditionalAccessPolicies; AuthenticationAppDeviceDetails; AuthenticationAppPolicyEvaluationDetails; FlaggedForReview; IPAddressFromResourceProvider; ProcessingTimeInMilliseconds; Resource; ResourceId; ResourceProvider; RiskLevel; ServicePrincipalName; SignInIdentifier; SourceAppClientId | |
+| | `AADNonInteractiveUserSignInLogs` only: ConditionalAccessPoliciesV2; ProcessingTimeInMs; SignInEventTypes | |
 | | | |
 | **color legend**  | | | 
 | | ✅ Available | | 

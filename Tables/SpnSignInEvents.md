@@ -1,6 +1,6 @@
 # Microsoft Entra Service Principal Sign-In Events
 
-| | [AADServicePrincipalSignInLogs](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/AADServicePrincipalSignInLogs)<br>(Entra Diagnostic) | [AADManagedIdentitySignInLogs](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/AADServicePrincipalSignInLogs)<br>(Entra Diagnostic) | [EntraIdSpnSignInEvents](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-entraidspnsigninevents-table)<br>(XDR Advanced Hunting) |
+| | [AADServicePrincipalSignInLogs](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/AADServicePrincipalSignInLogs)<br>(Entra Diagnostic) | [AADManagedIdentitySignInLogs](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/AADManagedIdentitySignInLogs)<br>(Entra Diagnostic) | [EntraIdSpnSignInEvents](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-entraidspnsigninevents-table)<br>(XDR Advanced Hunting) |
 | :--- | :--- | :--- | :--- |
 | **General** | | | |
 | Billable | Yes | Yes | No |
@@ -36,6 +36,8 @@
 | | ✅  ClientCredentialType | ✅  ClientCredentialType | ❌ N/A |
 | | ✅  FederatedCredentialId | ✅  FederatedCredentialId | ❌ N/A |
 | | ❌ N/A | ⚠️ ManagedServiceIdentity | ❌ N/A |
+| | ❌ N/A | ❌ N/A | ✅ IsManagedIdentity |
+| | ❌ N/A | ❌ N/A | ✅ IsConfidentialClient |
 | | ✅  ServicePrincipalCredentialKeyId | ✅  ServicePrincipalCredentialKeyId | ❌ N/A |
 | | ✅  ServicePrincipalCredentialThumbprint | ✅  ServicePrincipalCredentialThumbprint | ❌ N/A |
 | | ❌ N/A | ❌ N/A | ✅  Application |
@@ -73,6 +75,9 @@
 | **Telemetry** | | | |
 | | ✅  DurationMs | ✅  DurationMs | ❌ N/A |
 | | | | |
+| **Diagnostic source differences** | | | |
+| | `AADServicePrincipalSignInLogs` only: AutonomousSystemNumber | | |
+| | | `AADManagedIdentitySignInLogs` only: ManagedServiceIdentity; SourceAppClientId | |
 | * only available for Service Principals | | | |
 | | | | |
 | **color legend**  | | | 
